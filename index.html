@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4f5f6">
+<title>Мой бюджет</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+.lock { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1.5rem; box-sizing: border-box; background: #f4f5f6; color: #1b2a2e; font: 16px/1.45 system-ui, sans-serif; }
+.lock img { width: 72px; height: 72px; }
+.lock h1 { margin: 0; font-size: 1.4rem; }
+.lock form { width: min(20rem, calc(100vw - 3rem)); display: grid; gap: .75rem; }
+.lock form[hidden] { display: none; }
+.lock label { display: grid; gap: .35rem; color: #5f6b70; font-size: .875rem; }
+.lock input { min-height: 50px; padding: 0 .9rem; border: 1px solid #c3cbd0; border-radius: .7rem; background: #fff; color: #1b2a2e; font: inherit; font-size: 1.05rem; }
+.lock button { min-height: 50px; border: 0; border-radius: .7rem; background: #12363a; color: #fff; font: inherit; font-weight: 600; }
+.lock button:disabled { opacity: .6; }
+.lock p { margin: 0; min-height: 1.45em; max-width: 20rem; text-align: center; color: #5f6b70; }
+.lock p.error { color: #a33a22; }
+</style>
+</head>
+<body style="margin:0">
+<div id="root">
+  <main class="lock">
+    <img src="icon-192.png" alt="">
+    <h1>Мой бюджет</h1>
+    <form id="form" hidden>
+      <input type="text" name="username" autocomplete="username" value="budget" hidden>
+      <label>Пароль<input id="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></label>
+      <button id="submit">Открыть</button>
+    </form>
+    <form id="blocked" hidden>
+      <label>Код от владельца<input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+      <button>Открыть вход</button>
+    </form>
+    <p id="status" role="status">Открываю…</p>
+  </main>
+</div>
+<script type="module" src="lock.js"></script>
+</body>
+</html>
